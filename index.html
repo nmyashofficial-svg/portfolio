@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>NM_YASH | PORTFOLIO — Gamified Productivity System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #05020A;
+      font-family: 'Inter', sans-serif;
+      color: #F0F0FF;
+      padding: 16px 20px;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(90, 30, 150, 0.25), transparent 65%),
+                  radial-gradient(circle at 85% 70%, rgba(160, 40, 220, 0.2), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glass-card {
+      background: rgba(12, 8, 24, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      border: 1px solid rgba(160, 80, 255, 0.3);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(160, 80, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(180, 100, 255, 0.7);
+      box-shadow: 0 20px 35px -10px rgba(120, 40, 200, 0.5), 0 0 14px rgba(170, 90, 255, 0.5);
+      transform: translateY(-3px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0616;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a55eff;
+      border-radius: 10px;
+    }
+
+    .dashboard-grid {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 24px 28px;
+      }
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .col-span-2 { grid-column: span 1; }
+    @media (min-width: 768px) {
+      .col-span-2 { grid-column: span 2; }
+    }
+    @media (min-width: 1200px) {
+      .col-span-1 { grid-column: span 1; }
+      .col-span-2 { grid-column: span 2; }
+    }
+
+    .navbar {
+      max-width: 1600px;
+      margin: 0 auto 24px auto;
+      background: rgba(8, 5, 20, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 60px;
+      padding: 12px 20px;
+      border: 1px solid rgba(140, 70, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #E2B0FF, #B44AFF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .logo { font-size: 1.5rem; }
+    }
+    @media (min-width: 768px) {
+      .logo { font-size: 1.7rem; }
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 12, 45, 0.8);
+      padding: 6px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(160, 100, 255, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .social-item:hover {
+      background: rgba(100, 50, 180, 0.6);
+      border-color: #c285ff;
+      transform: translateY(-2px);
+    }
+    .social-item .material-symbols-outlined {
+      font-size: 20px;
+      color: #cf9eff;
+    }
+    .social-item span:not(.material-symbols-outlined) {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #e5d5ff;
+    }
+    @media (min-width: 480px) {
+      .social-item span:not(.material-symbols-outlined) { font-size: 0.85rem; }
+      .social-item { padding: 6px 18px; gap: 10px; }
+    }
+
+    .gmail-icon {
+      background: linear-gradient(135deg, #D14836, #EA4335);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.2px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 768px) {
+      h3 { font-size: 1.3rem; margin-bottom: 18px; }
+    }
+
+    .stat-label {
+      color: #a094c7;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .progress-bar-bg {
+      background: #261f3a;
+      border-radius: 30px;
+      height: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #cb6eff, #a142f5);
+      width: 0%;
+      height: 100%;
+      border-radius: 30px;
+      box-shadow: 0 0 5px #c55eff;
+    }
+    .skill-progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .percentage-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #dbbaff;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .habit-chart {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+      margin-top: 20px;
+    }
+    @media (min-width: 480px) {
+      .habit-chart { gap: 10px; }
+    }
+    @media (min-width: 768px) {
+      .habit-chart { gap: 12px; }
+    }
+    .bar-item {
+      text-align: center;
+      flex: 1;
+    }
+    .bar {
+      background: linear-gradient(0deg, #9747ff, #ca7eff);
+      width: 100%;
+      border-radius: 12px 12px 6px 6px;
+      min-height: 24px;
+      transition: 0.2s;
+      box-shadow: 0 0 6px #b759ff;
+    }
+    .bar-label {
+      margin-top: 8px;
+      font-size: 0.65rem;
+      color: #b7a6e6;
+    }
+    @media (min-width: 768px) {
+      .bar-label { font-size: 0.7rem; margin-top: 10px; }
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .skill-icon {
+      width: 30px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+    .skill-name {
+      width: 130px;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+    @media (min-width: 480px) {
+      .skill-name { width: 145px; font-size: 0.9rem; }
+    }
+    .achievement-text {
+      background: linear-gradient(145deg, #261c3f, #100a20);
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 18px;
+      border-left: 4px solid #c45eff;
+      font-size: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .achievement-text { font-size: 0.8rem; }
+    }
+
+    .circular-progress {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: conic-gradient(#c65eff 0deg 180deg, #2e2250 180deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 0 6px #dfa3ff;
+      box-shadow: 0 0 18px #b45eff66;
+    }
+    @media (min-width: 768px) {
+      .circular-progress { width: 110px; height: 110px; font-size: 1.6rem; }
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    hr {
+      border-color: #3a2c58;
+      margin: 8px 0;
+    }
+    .glow-text {
+      color: #e3c3ff;
+    }
+    .badge {
+      background: #311e5a;
+      border-radius: 60px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #dcc9ff;
+      display: inline-block;
+    }
+    .inventory-mini {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    button, .social-item, .icon-btn {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">⚡ NM_YASH · PORTFOLIO</div>
+  <div class="social-links">
+    <div class="social-item" onclick="window.open('https://instagram.com/nmyashofficial', '_blank')">
+      <span class="material-symbols-outlined" style="background: linear-gradient(135deg, #f58529, #dd2a7b); -webkit-background-clip: text; background-clip: text; color: transparent;">photo_camera</span>
+      <span>@nmyashofficial</span>
+    </div>
+    <div class="social-item" onclick="window.open('https://discord.com/users/nm_yash.4.sure', '_blank')">
+      <span class="material-symbols-outlined" style="color: #5865F2;">stadia_controller</span>
+      <span>nm_yash.4.sure</span>
+    </div>
+    <div class="social-item" onclick="window.location.href='mailto:nmyashofficial@gmail.com'">
+      <span class="material-symbols-outlined gmail-icon">mail</span>
+      <span>nmyashofficial@gmail.com</span>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <!-- HERO CARD with your Discord image URL -->
+  <div class="glass-card col-span-2" style="padding: 20px;">
+    <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+      <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+        <!-- Your image from Discord CDN -->
+        <div style="width: 80px; height: 80px; background: transparent; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 22px #ca6eff;">
+          <img src="https://cdn.discordapp.com/attachments/1496134458900873337/1500351311479308488/content.png?ex=6a0a938b&is=6a09420b&hm=68242a71d85efd58993f337b8ea1b86d8618b5549185c962aab0a6e1a113ea6c&" alt="NM_YASH MEDIA NEXUS" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div>
+          <h2 style="font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px;">NM_YASH<br><span style="font-size: 0.8rem; color: #bb99ff;">System · Rank S · Media Nexus</span></h2>
+          <div class="flex-between" style="gap: 16px; margin-top: 8px; justify-content: flex-start;">
+            <div><span class="stat-label">XP POINTS</span><br><span style="font-weight:700">84,500 / 100K</span></div>
+            <div><span class="stat-label">LEVEL</span><br><span style="font-weight:700">42 → 43</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1; min-width: 150px;">
+        <div><span class="stat-label">NEXT RANK UPGRADE</span></div>
+        <div class="progress-bar-bg"><div class="progress-fill" style="width: 68%;"></div></div>
+        <div class="flex-between" style="margin-top: 8px;"><span>⚡ XP Boost active</span><span style="color:#cf9eff;">+250 XP</span></div>
+      </div>
+    </div>
+    <div class="achievement-text">
+      <span class="material-symbols-outlined" style="font-size: 18px; vertical-align: middle;">campaign</span>  
+      <strong>🏆 Professional Outreach Achievement</strong><br>
+      Successfully promoted 600+ client campaigns and secured sponsorships for 250+ content creators.
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+      <div><span class="stat-label">🏅 AWARD</span><br>50 Productivity</div>
+      <div><span class="stat-label">📈 POPULAR</span><br>2 Pop + 3 Mixed</div>
+      <div><span class="stat-label">📜 HISTORIES</span><br>13 Public</div>
+      <div><span class="stat-label">🔗 500 PINS</span><br>Workout ID + More</div>
+    </div>
+  </div>
+
+  <!-- REST OF THE DASHBOARD (same as before) -->
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">trending_up</span> HABIT TRACKER</h3>
+    <div class="habit-chart">
+      <div class="bar-item"><div class="bar" style="height: 58px;"></div><div class="bar-label">Mon</div></div>
+      <div class="bar-item"><div class="bar" style="height: 45px;"></div><div class="bar-label">Tue</div></div>
+      <div class="bar-item"><div class="bar" style="height: 72px;"></div><div class="bar-label">Wed</div></div>
+      <div class="bar-item"><div class="bar" style="height: 84px;"></div><div class="bar-label">Thu</div></div>
+      <div class="bar-item"><div class="bar" style="height: 54px;"></div><div class="bar-label">Fri</div></div>
+      <div class="bar-item"><div class="bar" style="height: 98px;"></div><div class="bar-label">Sat</div></div>
+      <div class="bar-item"><div class="bar" style="height: 40px;"></div><div class="bar-label">Sun</div></div>
+    </div>
+    <div class="flex-between" style="margin-top: 18px;"><span class="stat-label">Total focus hours</span><span><strong>6.31 hours</strong> · 9:33 am UP</span></div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">bolt</span> SKILL TRACKER</h3>
+    <div class="skill-row"><div class="skill-icon">🤝</div><div class="skill-name">Outreach</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 88%;"></div></div><span class="percentage-text">88%</span></div></div>
+    <div class="skill-row"><div class="skill-icon">📢</div><div class="skill-name">Sponsorship Mgmt</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 94%;"></div></div><span class="percentage-text">94%</span></div></div>
+    <div class="skill-row"><div class="skill-icon">💼</div><div class="skill-name">Brand Deals</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 79%;"></div></div><span class="percentage-text">79%</span></div></div>
+    <div class="skill-row"><div class="skill-icon">⚖️</div><div class="skill-name">Negotiation</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 84%;"></div></div><span class="percentage-text">84%</span></div></div>
+    <div class="skill-row"><div class="skill-icon">📈</div><div class="skill-name">Marketing</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 91%;"></div></div><span class="percentage-text">91%</span></div></div>
+    <div class="skill-row"><div class="skill-icon">🌐</div><div class="skill-name">Networking</div><div class="skill-progress-wrapper"><div class="progress-bar-bg"><div class="progress-fill" style="width: 96%;"></div></div><span class="percentage-text">96%</span></div></div>
+    <div class="stat-label" style="margin-top: 10px;">✦ Financial · Learning · Video Editing</div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">analytics</span> PERFORMANCE NEXUS</h3>
+    <div class="habit-chart" style="margin-bottom: 12px;">
+      <div class="bar-item"><div class="bar" style="height: 62px; background: linear-gradient(0deg, #b066ff, #e799ff);"></div><div class="bar-label">Campaigns</div></div>
+      <div class="bar-item"><div class="bar" style="height: 92px;"></div><div class="bar-label">Creator Reach</div></div>
+      <div class="bar-item"><div class="bar" style="height: 78px;"></div><div class="bar-label">Sponsorships</div></div>
+      <div class="bar-item"><div class="bar" style="height: 55px;"></div><div class="bar-label">ROI</div></div>
+    </div>
+    <div class="flex-between" style="margin: 10px 0 6px;">
+      <div><span class="stat-label">CAMPAIGN GROWTH</span><br><span style="font-size: 1.3rem; font-weight: 700;">+124%</span></div>
+      <div><span class="stat-label">CREATOR REACH</span><br><span style="font-size: 1.1rem;">2.4M</span></div>
+      <div><span class="stat-label">SPONSOR SUCCESS</span><br><span style="font-size: 1.1rem;">257 deals</span></div>
+    </div>
+    <div class="achievement-text" style="padding: 8px; text-align: center;">✨ Top 3% creator partnership efficiency ✨</div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+    <div><h3 style="margin-bottom: 4px;">XP COMPLETION</h3><div class="circular-progress" id="xpRing">68%</div></div>
+    <div><span class="stat-label">GOAL COMPLETION</span><div style="font-size: 1.8rem;">50%</div><div><span class="badge">200 Gems</span> ✨</div></div>
+    <div><span class="stat-label">MATURITY STAGES</span><div>Excitement · Confidence</div><div style="color:#ca9eff;">Pramate · Hurons</div></div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">stars</span> ACHIEVEMENTS & STATS</h3>
+    <div class="flex-between"><span>✨ Productivity Resources</span><strong class="glow-text">50 + 210</strong></div>
+    <div class="flex-between" style="margin-top: 8px;"><span>📚 Mixed Histories</span><strong>3 · 13 Public</strong></div>
+    <div class="flex-between" style="margin-top: 8px;"><span>💎 Current Gems</span><span class="glow-text">1,450 💎</span></div>
+    <div class="flex-between" style="margin-top: 8px;"><span>📈 Daily XP Rate</span><span>+640 XP/Day</span></div>
+    <hr>
+    <div class="flex-between"><span>🕒 Time Travel Shards</span><span>28 Discovery</span></div>
+    <div class="flex-between"><span>🏢 Business Capital</span><span>18 / 28</span></div>
+    <div class="inventory-mini" style="margin-top: 12px;">
+      <span class="badge">SOLO RAIDER</span>
+      <span class="badge">NEGOTIATOR</span>
+      <span class="badge">SPEED RUNNER</span>
+      <span class="badge">MEDIA NEXUS</span>
+    </div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">rocket_launch</span> CAMPAIGN MASTERY</h3>
+    <div class="flex-between"><div><span class="stat-label">ACTIVE SPONSORSHIPS</span><div style="font-size: 1.5rem; font-weight: 700;">42</div></div><div><span class="stat-label">CONTENT CREATORS</span><div style="font-size: 1.5rem; font-weight: 700;">250+</div></div></div>
+    <div class="progress-bar-bg mt-2"><div class="progress-fill" style="width: 74%;"></div></div>
+    <div class="flex-between"><span>Partnership Growth</span><span>+74% this season</span></div>
+    <div class="achievement-text" style="margin-top: 14px; padding: 8px;">🎯 Next Milestone: 300 creators · Legendary Rank</div>
+  </div>
+
+  <div class="glass-card" style="padding: 20px;">
+    <h3><span class="material-symbols-outlined">military_tech</span> LEGACY REWARDS</h3>
+    <div><span class="stat-label">TOTAL XP EARNED</span><div style="font-size: 1.6rem; font-weight: 800;">284k</div></div>
+    <div class="flex-between" style="margin: 10px 0;"><span>Elite Battle Pass</span><span class="glow-text">Active</span></div>
+    <div class="flex-between"><span>Weekly Streak</span><span>🔥 14 weeks</span></div>
+    <div class="progress-bar-bg mt-2"><div class="progress-fill" style="width: 92%;"></div></div>
+    <div class="stat-label" style="margin-top: 14px;">NEXT REWARD: Neon Aura Frame</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const ringDiv = document.querySelector('.circular-progress');
+    if(ringDiv) {
+      let percentVal = 68;
+      ringDiv.style.background = `conic-gradient(#c65eff 0deg ${percentVal * 3.6}deg, #2e2250 ${percentVal * 3.6}deg 360deg)`;
+      ringDiv.innerText = `${percentVal}%`;
+    }
+    if ('ontouchstart' in window) {
+      document.querySelectorAll('.glass-card, .social-item').forEach(el => {
+        el.style.cursor = 'pointer';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
